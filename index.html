@@ -43,6 +43,8 @@
     #pg-splash .bar { margin-top: 22px; width: 160px; height: 4px; border-radius: 4px; background: #E6ECFF; overflow: hidden; }
     #pg-splash .bar i { display: block; width: 40%; height: 100%; border-radius: 4px; background: #2F5BFF; animation: pg-load 1.1s ease-in-out infinite; }
     @keyframes pg-load { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+    #pg-splash .note { margin-top: 14px; min-height: 60px; font-size: 13px; line-height: 20px; color: #5B6785; text-align: center; padding: 0 24px; }
+    #pg-splash .note button { margin-top: 10px; height: 40px; padding: 0 18px; border: 0; border-radius: 10px; background: #2F5BFF; color: #fff; font: 700 14px/40px Outfit, Roboto, Arial, sans-serif; }
     #pg-splash.gone { opacity: 0; pointer-events: none; }
   </style>
 </head>
@@ -53,6 +55,7 @@
     <div class="name">ProGlide</div>
     <div class="sub">Mobile parts compatibility finder</div>
     <div class="bar"><i></i></div>
+    <div class="note" aria-live="polite"></div>
     <noscript><p>Please turn on JavaScript to use ProGlide.</p></noscript>
   </div>
   <script>
@@ -65,12 +68,16 @@
   </script>
   <!-- R227 · flutter_inappwebview_web registers at start-up and needs its helper script
        (window.flutter_inappwebview); without it the app throws before the first frame. -->
-  <script type="application/javascript" src="assets/packages/flutter_inappwebview_web/assets/web/web_support.js"></script>
+  <!-- comes with the pieces -->
   <!-- Flutter's own loader (flutter build web writes this file). -->
   <script>
-    // The parts lists of this preview are locked. The key comes with the link (after the #), is
-    // kept in this browser and is never sent to a server.
-    (function () {
+    // Own loader of this preview. Everything the first page needs comes in small pieces that are kept in
+    // this browser: the bar shows how much is there, a piece that stops half way is asked again, and the
+    // next opening needs no internet for them. The parts lists are locked: the key comes with the link
+    // (after the #), is kept in this browser and is never sent to a server.
+    (async function () {
+      var P = {"b":{"engineRevision":"42d3d75a56efe1a2e9902f52dc8006099c45d937","builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"}]},"s":[{"f":[["assets/AssetManifest.bin.json",220062,"application/json"],["assets/FontManifest.json",238,"application/json"],["assets/assets/ai/robots/66.webp",15302,"image/webp"],["assets/assets/cats/master_v1.json",353515,"application/json"],["assets/assets/img/banner_art.jpg",73000,"image/jpeg"],["assets/assets/img/c21_cat_accessories.jpg",8054,"image/jpeg"],["assets/assets/img/c21_cat_keypad.jpg",7998,"image/jpeg"],["assets/assets/img/c21_cat_machinery.jpg",9664,"image/jpeg"],["assets/assets/img/c21_cat_mobiles.jpg",7158,"image/jpeg"],["assets/assets/img/c21_cat_smarthome.jpg",6735,"image/jpeg"],["assets/assets/img/c21_cat_spareparts.jpg",7360,"image/jpeg"],["assets/assets/img/c21_cat_supplies.jpg",9645,"image/jpeg"],["assets/assets/img/logo.png",4826,"image/png"],["assets/assets/img/m/cctv.jpg",9253,"image/jpeg"],["assets/assets/img/m/computer.jpg",16159,"image/jpeg"],["assets/assets/img/m/creator.jpg",12829,"image/jpeg"],["assets/assets/img/m/gaming.jpg",17925,"image/jpeg"],["assets/assets/img/m/laptops.jpg",10155,"image/jpeg"],["assets/assets/img/m/raw.jpg",15822,"image/jpeg"],["assets/assets/img/m/storage.jpg",11234,"image/jpeg"],["assets/assets/img/m/tablets.jpg",10465,"image/jpeg"],["assets/assets/img/m/tools.jpg",19570,"image/jpeg"],["assets/assets/img/m/watches.jpg",11426,"image/jpeg"],["assets/assets/img/part_back_cover.png",6124,"image/png"],["assets/assets/img/part_back_panel.png",2536,"image/png"],["assets/assets/img/part_battery.png",4224,"image/png"],["assets/assets/img/part_camera.png",5730,"image/png"],["assets/assets/img/part_camera_lens.png",7998,"image/png"],["assets/assets/img/part_cc_board.png",6748,"image/png"],["assets/assets/img/part_cc_pin.png",9510,"image/png"],["assets/assets/img/part_combo_display.png",6436,"image/png"],["assets/assets/img/part_fingerprint.png",6306,"image/png"],["assets/assets/img/part_flex_button.png",5058,"image/png"],["assets/assets/img/part_main_flex.png",7526,"image/png"],["assets/assets/img/part_middle_frame.png",5866,"image/png"],["assets/assets/img/part_oca_glass.png",3132,"image/png"],["assets/assets/img/part_processor.png",7010,"image/png"],["assets/assets/img/part_ringer.png",5210,"image/png"],["assets/assets/img/part_sim_tray.png",4356,"image/png"],["assets/assets/img/part_speaker.png",6650,"image/png"],["assets/assets/img/part_temper_glass.png",12390,"image/png"],["assets/assets/img/pg_splash.png",21052,"image/png"],["assets/assets/img/rp_realme_5_motherboard.jpg",55696,"image/jpeg"],["assets/assets/next_seed/group_nos.json",29301,"application/json"],["assets/assets/next_seed/groups.json",79426,"application/json"],["assets/assets/next_seed/models.json",155762,"application/json"],["assets/assets/next_seed/part_pictures.json",3107,"application/json"],["assets/assets/next_seed/phone_colours.json",1763,"application/json"],["assets/fonts/MaterialIcons-Regular.otf",76320,"font/otf"],["assets/packages/flutter_map/lib/assets/fonts/icons/AttributionLayerInfoIcons.ttf",1148,"font/ttf"],["web_support.js",28367,"text/javascript"],["canvaskit.js",86496,"text/javascript"],["https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2",171676,"application/octet-stream"]],"p":[["d5b7d5faf7b0ef49",180000],["3fe11b50a52311bc",180000],["692f9beb079ad855",180000],["ecb58ce5f2fd5ac0",180000],["383f66a948d1062a",180000],["f1853b90a0e10c2a",106967]]},{"f":[["main.dart.js",17954787,"text/javascript"]],"p":[["dfc35139a2e5df8d",180000],["3e20c41ad87c17ee",180000],["f9e3bca34eaad0e7",180000],["43ec5f6a03b44889",180000],["0a89862611bfd6b2",180000],["7f55d906cc1fd3b1",180000],["362c36d1d9bc2327",180000],["cb12b2a3e0c7a028",180000],["da36fbb695715376",180000],["6b05db5ed0aa3b8c",180000],["47a88e020a555c98",180000],["e912a9259395d359",180000],["a2383b7f16840777",180000],["2abb1fed28b21999",180000],["8b4183f457ea421e",180000],["6732f27628f9a379",180000],["96b26667a743ff98",180000],["cfe36b3bd9e6eaf0",180000],["9518ba382222973e",180000],["f3a1676955f6b13d",180000],["2980a62074ffe7d6",180000],["99105cedd4045636",180000],["9c12bd79d22209b1",180000],["e1695bead2f36d40",180000],["2892094bd998e38a",180000],["d02d38b46ec38754",180000],["e6603168cc2c7cd1",180000],["f31b40eb01d25724",180000],["0c907267240015ef",180000],["5c9d2c427ecec4cc",180000],["111f32bd0b4467ab",3971]]}],"w":["https://www.gstatic.com/flutter-canvaskit/42d3d75a56efe1a2e9902f52dc8006099c45d937/chromium/canvaskit.wasm",1630585,5686880]};
+      var box = document.getElementById('pg-splash'), bar = box.querySelector('.bar i'), note = box.querySelector('.note');
       var m = /[#&]k=([\w-]{43})/.exec(location.hash), k = m && m[1];
       try { if (k) localStorage.setItem('pg-ui-key', k); else k = localStorage.getItem('pg-ui-key'); } catch (e) {}
       if (m) history.replaceState(null, '', location.pathname + location.search);
@@ -84,22 +91,125 @@
       if (!k) return closed();
       var raw = Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/') + '='), function (c) { return c.charCodeAt(0); });
       var key = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
-      var load = window.fetch.bind(window);
+
+      var base = document.baseURI, net = window.fetch.bind(window), mem = new Map(), need = 0, got = 0, stuck = 0, last = '', up = false;
+      var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+      var mb = function (n) { return (n / 1e6).toFixed(1); };
+      function show() {
+        if (up || !need) return;
+        bar.style.animation = 'none'; bar.style.transform = 'none'; bar.style.width = Math.max(2, Math.min(100, got / need * 100)) + '%';
+        note.textContent = (stuck ? 'Slow internet, trying again · ' : 'Loading ') + mb(Math.max(0, got)) + ' of ' + mb(need) + ' MB';
+      }
+      // One file from the internet. No byte for some seconds = the connection hangs: stop and ask again.
+      async function get(url, on, tries) {
+        for (var n = 0; ; n++) {
+          var c = new AbortController(), t, sum = 0, parts = [];
+          var alive = function () { clearTimeout(t); t = setTimeout(function () { c.abort(); }, n < 2 ? 5000 : 10000); };
+          try {
+            alive();
+            var r = await net(url, { signal: c.signal, cache: n ? 'reload' : 'default' });
+            if (!r.ok) { clearTimeout(t); if (r.status < 500 || n + 1 >= tries) return { status: r.status }; throw new Error('HTTP ' + r.status); }
+            for (var rd = r.body.getReader(); ;) {
+              var x = await rd.read(); if (x.done) break;
+              alive(); parts.push(x.value); sum += x.value.length; if (on) on(x.value.length);
+            }
+            clearTimeout(t);
+            var a = new Uint8Array(sum), o = 0;
+            parts.forEach(function (p) { a.set(p, o); o += p.length; });
+            return { status: 200, b: a, t: r.headers.get('content-type') || '' };
+          } catch (e) {
+            clearTimeout(t); if (on) on(-sum); last = String(e && e.message || e);
+            if (n + 1 >= tries) throw e;
+            if (on) { stuck++; show(); }
+            await wait(Math.min(400 * (n + 1), 3000));
+            if (on) stuck--;
+          }
+        }
+      }
+
+      // Every later request of the page: from the pieces when it is there, else from the internet with the same care.
       window.fetch = function (u, o) {
-        var url = typeof u === 'string' ? u : (u && u.url) || String(u);
-        if (!/assets\/next_seed\/(?!in_places)[\w]+\.json/.test(url)) return load(u, o);
-        return load(u, o).then(async function (r) {
+        var url = new URL(typeof u === 'string' ? u : (u && u.url) || String(u), base).href, f = mem.get(url), r;
+        if (f) r = Promise.resolve(new Response(f.b, { status: 200, headers: { 'content-type': f.t } }));
+        else if ((!o || !o.method || o.method === 'GET') && (url.indexOf(base) === 0 || url.indexOf('https://fonts.gstatic.com/') === 0)) {
+          r = get(url, null, 4).then(function (g) { return new Response(g.b || '', { status: g.status, headers: { 'content-type': g.t || '' } }); });
+        } else return net(u, o);
+        if (!/assets\/next_seed\/(?!in_places)[\w]+\.json/.test(url)) return r;
+        return r.then(async function (r) {
           if (!r.ok) return r;
-          var b = new Uint8Array(await r.arrayBuffer());
-          var p = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, await key, b.subarray(12));
+          var b = new Uint8Array(await r.arrayBuffer()), p;
+          try { p = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, await key, b.subarray(12)); } catch (e) { closed(); throw e; }
           var g = new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip')));
           return new Response(await g.arrayBuffer(), { status: 200, headers: { 'content-type': 'application/json' } });
-        }).catch(function (e) { closed(); throw e; });
+        });
       };
-      var s = document.createElement('script');
-      s.src = 'flutter_bootstrap.js';
-      s.async = true;
-      document.body.appendChild(s);
+
+      function trouble(text) {
+        if (!document.getElementById('pg-splash')) return;
+        note.innerHTML = ''; note.appendChild(document.createTextNode(text)); note.appendChild(document.createElement('br'));
+        var b = document.createElement('button'); b.textContent = 'Try again';
+        b.onclick = async function () { try { await caches.delete('pg-ui'); } catch (e) {} location.reload(); };
+        note.appendChild(b);
+      }
+      window.addEventListener('error', function (e) { last = e.message || last; });
+      window.addEventListener('unhandledrejection', function (e) { last = String(e.reason && e.reason.message || e.reason); });
+
+      try {
+        var store = null; try { store = await caches.open('pg-ui'); } catch (e) {}
+        var chromium = typeof Intl.v8BreakIterator !== 'undefined' && typeof ImageDecoder !== 'undefined';
+        // [address, bytes on the way, bytes when unpacked]
+        var list = []; P.s.forEach(function (s) { s.p.forEach(function (p) { list.push([new URL('app/' + p[0] + '.bin', base).href, p[1], p[1]]); }); });
+        if (chromium) list.splice(P.s[0].p.length, 0, [P.w[0], P.w[1], P.w[2]]);
+        var have = new Map(), miss = [];
+        await Promise.all(list.map(async function (l) {
+          var r = store && await store.match(l[0]).catch(function () {}), b = r && new Uint8Array(await r.arrayBuffer());
+          if (b && b.length === l[2]) have.set(l[0], b); else miss.push(l);
+        }));
+        miss.sort(function (a, b) { return list.indexOf(a) - list.indexOf(b); });
+        miss.forEach(function (l) { need += l[1]; }); show();
+        var arrived = {}, asked = {};
+        list.forEach(function (l) { asked[l[0]] = new Promise(function (r) { arrived[l[0]] = r; }); if (have.has(l[0])) arrived[l[0]](); });
+        var work = async function () {
+          for (var l; (l = miss.shift());) {
+            var g = await get(l[0], (function (f) { return function (n) { got += n * f; show(); }; })(l[1] / l[2]), 1e9);
+            if (g.status !== 200 || g.b.length !== l[2]) {
+              // a newer copy of this preview is out: take the new page, once
+              if (g.status === 404 && !sessionStorage.getItem('pg-ui-again')) { sessionStorage.setItem('pg-ui-again', '1'); await net(location.pathname, { cache: 'reload' }); return location.reload(); }
+              throw new Error('file ' + g.status);
+            }
+            have.set(l[0], g.b); if (store) store.put(l[0], new Response(g.b)).catch(function () {});
+            arrived[l[0]]();
+          }
+        };
+        var workers = Promise.all([0, 1, 2, 3, 4, 5].map(work));
+        var unpack = async function (s) {
+          var urls = s.p.map(function (p) { return new URL('app/' + p[0] + '.bin', base).href; });
+          await Promise.race([Promise.all(urls.map(function (u) { return asked[u]; })), workers.then(function () { return Promise.all(urls.map(function (u) { return asked[u]; })); })]);
+          var z = new Blob(urls.map(function (u) { return have.get(u); })).stream().pipeThrough(new DecompressionStream('gzip'));
+          var all = new Uint8Array(await new Response(z).arrayBuffer()), o = 0;
+          s.f.forEach(function (f) { mem.set(new URL(f[0], base).href, { b: all.subarray(o, o + f[1]), t: f[2] }); o += f[1]; });
+        };
+        var blob = function (name) { var u = new URL(name, base).href, f = mem.get(u); mem.delete(u); return URL.createObjectURL(new Blob([f.b], { type: 'text/javascript' })); };
+        var run = function (name) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = blob(name); s.onload = ok; s.onerror = function () { no(new Error('script ' + name)); }; document.body.appendChild(s); }); };
+
+        await unpack(P.s[0]);
+        if (chromium) {
+          var ck = blob('canvaskit.js');
+          window.flutterCanvasKitLoaded = asked[P.w[0]].then(function () { return import(ck); }).then(function (x) {
+            return x.default({ instantiateWasm: function (imp, done) { WebAssembly.instantiate(have.get(P.w[0]), imp).then(function (r) { done(r.instance, r.module); }, function (e) { trouble('Could not open: ' + e.message); }); return {}; } });
+          }).then(function (c) { window.flutterCanvasKit = c; return c; });
+        }
+        await unpack(P.s[1]); await workers;
+        up = true; bar.style.cssText = ''; note.textContent = 'Opening…';
+        window._flutter = { buildConfig: P.b, loader: { didCreateEngineInitializer: function (ei) { ei.initializeEngine({}).then(function (r) { return r.runApp(); }).catch(function (e) { trouble('Could not open: ' + (e && e.message || e)); }); } } };
+        window.addEventListener('flutter-first-frame', function () {
+          try { sessionStorage.removeItem('pg-ui-again'); } catch (e) {}
+          if (store) store.keys().then(function (ks) { ks.forEach(function (q) { if (!list.some(function (l) { return l[0] === q.url; })) store.delete(q); }); }).catch(function () {});
+        });
+        setTimeout(function () { trouble('This takes long on this phone.' + (last ? ' (' + last.slice(0, 160) + ')' : '')); }, 40000);
+        await run('web_support.js');
+        await run('main.dart.js');
+      } catch (e) { trouble('Could not open: ' + (e && e.message || e)); }
     })();
   </script>
 </body>
